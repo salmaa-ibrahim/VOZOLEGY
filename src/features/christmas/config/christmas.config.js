@@ -72,8 +72,8 @@ export const christmasConfig = {
   SNOW: {
     FLAKE_COUNT_DESKTOP: 40,
     FLAKE_COUNT_MOBILE: 20,
-    MIN_SIZE_PX: 3,
-    MAX_SIZE_PX: 8,
+    MIN_SIZE_PX: 12,
+    MAX_SIZE_PX: 24,
     MIN_DURATION_SECONDS: 10,
     MAX_DURATION_SECONDS: 22,
     MAX_DRIFT_PX: 60,
