@@ -80,26 +80,54 @@ const ChristmasReward = ({ reward, alreadyClaimed, onShopNow }) => {
       )}
 
       <div className="christmas-reward__coupon">
-        <span className="christmas-reward__coupon-label">Your coupon code</span>
-        <strong className="christmas-reward__code">{reward.coupon_code}</strong>
-
-        <button type="button" className="christmas-button christmas-button--ghost" onClick={handleCopy}>
+        <span className="christmas-reward__coupon-label">Your reward</span>
+        {/* <strong className="christmas-reward__code">{reward.coupon_code}</strong> */}
+        <strong className="christmas-reward__code">
+          {reward.reward_type === "PERCENT_5"
+            ? "5% OFF"
+            : reward.reward_type === "PERCENT_10"
+              ? "10% OFF"
+              : reward.reward_type === "FREE_SHIPPING"
+                ? "FREE SHIPPING"
+                : reward.coupon_code}
+        </strong>
+        <button
+          type="button"
+          className="christmas-button christmas-button--ghost"
+          onClick={handleCopy}
+        >
           {copyState === "copied" ? "Copied!" : "Copy Code"}
         </button>
 
         {/* Screen readers announce the result of copying */}
-        <span className="christmas-visually-hidden" role="status" aria-live="polite">
+        <span
+          className="christmas-visually-hidden"
+          role="status"
+          aria-live="polite"
+        >
           {copyState === "copied" && "Coupon code copied"}
           {copyState === "failed" && "Could not copy the code"}
         </span>
         {copyState === "failed" && (
-          <span className="christmas-reward__hint">Could not copy — please copy the code manually.</span>
+          <span className="christmas-reward__hint">
+            Could not copy — please copy the code manually.
+          </span>
         )}
       </div>
 
-      {isUsed && <p className="christmas-reward__expiry">This coupon has already been used.</p>}
-      {!isUsed && isExpired && <p className="christmas-reward__expiry">This coupon expired on {expiryDate}.</p>}
-      {isUsable && <p className="christmas-reward__expiry">Valid until {expiryDate}</p>}
+      {isUsed && (
+        <p className="christmas-reward__expiry">
+          This coupon has already been used.
+        </p>
+      )}
+      {!isUsed && isExpired && (
+        <p className="christmas-reward__expiry">
+          This coupon expired on {expiryDate}.
+        </p>
+      )}
+      {isUsable && (
+        <p className="christmas-reward__expiry">Valid until {expiryDate}</p>
+      )}
 
       <button type="button" className="christmas-button" onClick={onShopNow}>
         Shop Now
